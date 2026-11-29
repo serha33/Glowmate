@@ -4,8 +4,9 @@ const User = require("../models/user");
 const router = express.Router();
 const jwt = require("jsonwebtoken");
 router.post("/signup", async (req, res) => {
+  console.log("SIGNUP ROUTE HIT!");
   try {
-    const { email, password } = req.body;
+    const { name, email, password, confirmPassword } = req.body;
     const existingUser = await User.findOne({ email: email });
 
     if (existingUser) {
@@ -70,6 +71,7 @@ router.post("/login", async (req, res) => {
       });
     }
   } catch (error) {
+    console.error("Signup error:", error);
     res.status(500).json({
       message: "Server error",
     });

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./SignUp.css";
 import Dither from "../components/Dither";
@@ -7,6 +8,31 @@ import { MdOutlineEmail } from "react-icons/md";
 import { TbLockPassword } from "react-icons/tb";
 import communityImage from "../assets/holding-hands.png";
 export default function SignUp() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      console.log(data);
+    } catch (error) {
+      console.log("Signup error:", error);
+    }
+  };
   return (
     <div className="signup-page">
       <div className="bg-animation">
@@ -73,27 +99,55 @@ export default function SignUp() {
           </div>
         </div>
         <div className="signup-container">
-          <form className="signup-form">
+          <form className="signup-form" onSubmit={handleSubmit}>
             <h2 className="signup-heading">Create an Account</h2>
             <div className="input-box">
               <FaRegUser className="input-icon" />
-              <input type="text" placeholder="Username" />
+              <input
+                type="text"
+                placeholder="Username"
+                value={formData.name}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
+              />
             </div>
             <div className="input-box">
               <MdOutlineEmail className="input-icon" />
-              <input type="text" placeholder="Email" />
+              <input
+                type="email"
+                placeholder="Email"
+                value={formData.email}
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
+              />
             </div>
             <div className="input-box">
               <TbLockPassword className="input-icon" />
-              <input type="text" placeholder="Password" />
+              <input
+                type="password"
+                placeholder="Password"
+                value={formData.password}
+                onChange={(e) =>
+                  setFormData({ ...formData, password: e.target.value })
+                }
+              />
             </div>
             <div className="input-box">
               <TbLockPassword className="input-icon" />
-              <input type="text" placeholder="Confirm Password" />
+              <input
+                type="password"
+                placeholder="Confirm Password"
+                value={formData.confirmPassword}
+                onChange={(e) =>
+                  setFormData({ ...formData, confirmPassword: e.target.value })
+                }
+              />
             </div>
-            <Link to="/dashboard" className="signup-button">
+            <button type="submit" className="signup-button">
               SignUp
-            </Link>
+            </button>
             <div className="or-divider">
               <div className="or-line"></div>
               <div className="or-text">or</div>
