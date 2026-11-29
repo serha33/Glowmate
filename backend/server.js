@@ -1,25 +1,30 @@
-require('dotenv').config();
+require("dotenv").config();
 
 const express = require("express");
-const connectDB = require('./config/db');
+const connectDB = require("./config/db");
 const PORT = process.env.PORT;
 const app = express();
+const authRoutes = require("./routes/authRoutes");
+const cookieParser = require("cookie-parser");
+const authMiddleware = require("./middleware/authMiddleware");
 
 app.use(express.json());
-
+app.use(cookieParser());
+app.use("/api/auth", authRoutes);
 
 /*get resuests*/
-app.get('/', (req, res) => {
-    res.send("Welcome to glowmate");
+app.get("/", (req, res) => {
+  res.send("Welcome to glowmate");
 });
-/*post resuests*/
-app.post('/signup',(req, res) => {
-    console.log(req.body);
-     res.send('Signup request received!');
+app.get("/api/protected", authMiddleware, (req, res) => {
+  res.json({
+    message: "You are authenticated!",
+    user: req.user,
+  });
 });
 
 connectDB().then(() => {
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    })
-})
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+});
