@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./SignUp.css";
 import Dither from "../components/Dither";
 import { FcGoogle } from "react-icons/fc";
@@ -14,12 +14,17 @@ export default function SignUp() {
     password: "",
     confirmPassword: "",
   });
+  const navigate = useNavigate();
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
       const response = await fetch("http://localhost:5000/api/auth/signup", {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
@@ -28,7 +33,14 @@ export default function SignUp() {
 
       const data = await response.json();
 
-      console.log(data);
+      if (response.ok) {
+        setMessage(data.message);
+        setMessageType("success");
+        navigate("/dashboard");
+      } else {
+        setMessage(data.message);
+        setMessageType("error");
+      }
     } catch (error) {
       console.log("Signup error:", error);
     }
@@ -101,6 +113,9 @@ export default function SignUp() {
         <div className="signup-container">
           <form className="signup-form" onSubmit={handleSubmit}>
             <h2 className="signup-heading">Create an Account</h2>
+            {message && (
+              <div className={`signup-message ${messageType}`}>{message}</div>
+            )}
             <div className="input-box">
               <FaRegUser className="input-icon" />
               <input

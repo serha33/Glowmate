@@ -27,6 +27,16 @@ router.post("/signup", async (req, res) => {
       password: hashedPassword,
     });
     await newUser.save();
+    const token = jwt.sign({ userId: newUser._id }, process.env.JWT_SECRET, {
+      expiresIn: "7d",
+    });
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+    console.log("Cookie header:", res.getHeader("Set-Cookie"));
     return res.status(201).json({
       message: "Account created successfully!",
     });
