@@ -42,7 +42,7 @@ export default function SignUp() {
         setMessageType("error");
       }
     } catch (error) {
-      console.log("Signup error:", error);
+      console.log("Login error:", error);
     }
   };
   return (
@@ -174,7 +174,7 @@ export default function SignUp() {
             </button>
             <span className="pink-text">
               Already have an account?{" "}
-              <Link to="/dashboard" className="login-link">
+              <Link to="/login" className="login-link">
                 Login
               </Link>
             </span>

@@ -5,6 +5,7 @@ import Streaks from "./pages/Streaks.jsx";
 import Habits from "./pages/Habits.jsx";
 import Challenges from "./pages/Challenges.jsx";
 import Community from "./pages/Community.jsx";
+import Login from "./pages/Login.jsx";
 import { BrowserRouter } from "react-router-dom";
 import { Routes, Route } from "react-router-dom";
 
@@ -14,6 +15,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/streaks" element={<Streaks />} />
         <Route path="/habits" element={<Habits />} />
