@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { AuthContext } from "../context/AuthContext.jsx";
 import { Link, useNavigate } from "react-router-dom";
 import "./SignUp.css";
 import Dither from "../components/Dither";
@@ -14,7 +15,7 @@ export default function Login() {
   const navigate = useNavigate();
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
-
+  const { setUser } = useContext(AuthContext);
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -33,6 +34,7 @@ export default function Login() {
       if (response.ok) {
         setMessage(data.message);
         setMessageType("success");
+        setUser(data);
         navigate("/dashboard");
       } else {
         setMessage(data.message);

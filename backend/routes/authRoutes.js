@@ -5,7 +5,6 @@ const User = require("../models/user");
 const router = express.Router();
 const jwt = require("jsonwebtoken");
 router.post("/signup", async (req, res) => {
-  console.log("SIGNUP ROUTE HIT!");
   try {
     const { name, email, password, confirmPassword } = req.body;
     const existingUser = await User.findOne({ email: email });
