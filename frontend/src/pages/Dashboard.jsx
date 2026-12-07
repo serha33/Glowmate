@@ -8,6 +8,7 @@ import { IoMdTrophy } from "react-icons/io";
 import { GiMeditation } from "react-icons/gi";
 import { HiMiniUserGroup } from "react-icons/hi2";
 import "./Dashboard.css";
+import Logout from "../components/LogOut.jsx";
 export default function Dashboard() {
   return (
     <div className="dashboard-page">
@@ -332,6 +333,7 @@ export default function Dashboard() {
             </div>
           </div>
           <button className="edit-profile">Edit Profile</button>
+          <Logout />
         </div>
       </div>
       <Footer />
