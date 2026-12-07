@@ -1,3 +1,4 @@
+const authMiddleware = require("../middleware/authMiddleware");
 const express = require("express");
 const bcrypt = require("bcrypt");
 const User = require("../models/user");
@@ -60,6 +61,11 @@ router.post("/login", async (req, res) => {
         password,
         existingUser.password,
       );
+      if (!isPasswordCorrect) {
+        return res.status(400).json({
+          message: "Incorrect password",
+        });
+      }
       const token = jwt.sign(
         { userId: existingUser._id },
         process.env.JWT_SECRET,
@@ -71,17 +77,31 @@ router.post("/login", async (req, res) => {
         sameSite: "lax",
         maxAge: 7 * 24 * 60 * 60 * 1000,
       });
-      if (!isPasswordCorrect) {
-        return res.status(400).json({
-          message: "Incorrect password",
-        });
-      }
       return res.status(200).json({
         message: "Welcome back!",
       });
     }
   } catch (error) {
     console.error("Signup error:", error);
+    res.status(500).json({
+      message: "Server error",
+    });
+  }
+});
+router.get("/me", authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findOne({ _id: req.user.userId });
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+    return res.status(200).json({
+      name: user.name,
+      email: user.email,
+    });
+  } catch (error) {
+    console.error("Error fetching user:", error);
     res.status(500).json({
       message: "Server error",
     });
