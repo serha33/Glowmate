@@ -1,4 +1,3 @@
-
 /* ===========================
    HABITS PAGE
 =========================== */
@@ -9,7 +8,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center; 
+  align-items: center;
 }
 /* Background animation */
 
@@ -27,9 +26,9 @@
 .habits-layout {
   position: relative;
   z-index: 1;
-   display: grid;
-  grid-template-columns: 1fr 360px; 
-  align-items: start; 
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  align-items: start;
   gap: 24px;
   margin: 35px auto;
   width: 100%;
@@ -57,7 +56,7 @@
 .habits-header h2 {
   display: flex;
   align-items: center;
-  align-self:flex-start;
+  align-self: flex-start;
   gap: 10px;
   font-size: 2rem;
   font-weight: 700;
@@ -73,7 +72,9 @@
   font-size: 0.95rem;
   font-weight: 650;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
   white-space: nowrap;
 }
 
@@ -86,10 +87,10 @@
    HABIT CARDS
 =========================== */
 .habit-bars {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
 }
 .bar {
   display: flex;
@@ -116,7 +117,7 @@
 }
 
 .habit-left .icon {
-    display: flex;
+  display: flex;
   flex-shrink: 0;
   width: 54px;
   height: 54px;
@@ -126,7 +127,7 @@
   font-size: 1.5rem;
   align-items: center;
   justify-content: center;
-  padding-bottom:6px;
+  padding-bottom: 6px;
 }
 
 .habit-info {
@@ -145,7 +146,7 @@
   text-wrap: nowrap;
 }
 
-.glow-up-type   {
+.glow-up-type {
   display: inline-block;
   margin: 0 4px 5px 0;
   padding: 7px 10px;
@@ -153,22 +154,22 @@
   font-size: 0.8rem;
   font-weight: 650;
 }
- .wellness {
-    background-color: #f1c7e6;
+.wellness {
+  background-color: #f1c7e6;
 }
 
- .career {
-    background-color: #f1c7f0;
- }
- .coding {
-    background-color: #c7cdf1;
+.career {
+  background-color: #f1c7f0;
+}
+.coding {
+  background-color: #c7cdf1;
 }
 
- .fitness {
-    background-color: #f1ebc7;
+.fitness {
+  background-color: #f1ebc7;
 }
 .diet {
-    background-color: #c7f1c9;
+  background-color: #c7f1c9;
 }
 /* Habit schedule */
 
@@ -195,8 +196,10 @@
   border-radius: 11px;
   background: #f4f1f6;
   color: #89818f;
-  transition: background 0.2s ease, color 0.2s ease;
-background: #e2f3dc;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+  background: #e2f3dc;
   color: #477b42;
 }
 
@@ -206,7 +209,6 @@ background: #e2f3dc;
   padding: 6px 12px;
   font-weight: 650;
 }
-
 
 /* Habit actions - right section */
 
@@ -241,45 +243,103 @@ background: #e2f3dc;
 }
 
 .habit-right .custom-checkbox:checked::after {
-  content: "✓"
+  content: "✓";
 }
 
-.habit-right .edit { 
-    border: none; 
-    background: #f1f6ed; 
-    color: #66845e; 
-    padding: 12px 20px; 
-    border-radius: 10px; 
-    font-size: 1rem; 
-    font-weight: 600;
-    cursor: pointer; 
-    transition: all 0.2s ease; 
-} 
-.habit-right .edit:hover { 
-    background: #e1efd9; 
-    color: #426b3d; 
-} /* Delete button */ 
-    
-.habit-right .delete { 
-    width: 42px; 
-    height: 42px; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    border: none; 
-    border-radius: 10px; 
-    background: #fff0f3; 
-    color: #d77b91; 
-    font-size: 1.15rem; 
-    cursor: pointer; 
-    transition: all 0.2s ease; 
-} 
-.habit-right .delete:hover 
-{ 
-    background: #ffe0e8; 
-    color: #c84e70;
- }
+.habit-right .edit {
+  border: none;
+  background: #f1f6ed;
+  color: #66845e;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.habit-right .edit:hover {
+  background: #e1efd9;
+  color: #426b3d;
+} /* Delete button */
 
+.habit-right .delete {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 10px;
+  background: #fff0f3;
+  color: #d77b91;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.habit-right .delete:hover {
+  background: #ffe0e8;
+  color: #c84e70;
+}
+.empty-state {
+  width: 100%;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 25px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px dashed #c9bba8;
+  border-radius: 20px;
+  gap: 12px;
+}
+
+.empty-icon {
+  width: 85px;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3eee5;
+  border-radius: 50%;
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+.empty-state h2 {
+  font-size: 23px;
+  color: #514536;
+  margin: 0;
+  font-weight: 600;
+}
+
+.empty-state p {
+  max-width: 350px;
+  color: #958675;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+.empty-state button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #88765e;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.empty-state button:hover {
+  background: #6f5c45;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(100, 80, 55, 0.15);
+}
+s
 
 /* OVERVIEW PANEL */
 
@@ -384,10 +444,10 @@ background: #e2f3dc;
   border-radius: 15px;
   border: 1px solid #f3edf1;
   width: 100%;
-  box-sizing: border-box; 
+  box-sizing: border-box;
 }
 .stat-info {
-    display: flex;
+  display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
@@ -417,7 +477,6 @@ background: #e2f3dc;
 }
 
 .overview-stat h3 {
-
   font-size: 1.3rem;
   color: #39323c;
 }
@@ -425,7 +484,7 @@ background: #e2f3dc;
 .overview-stat p {
   margin: 0;
   font-size: 0.95rem;
-  color: #4b4b44
+  color: #4b4b44;
 }
 
 /* MOTIVATIONAL MESSAGE */
@@ -455,7 +514,6 @@ background: #e2f3dc;
   font-size: 0.85rem;
   line-height: 1.6;
 }
-
 
 /* ===========================
    RESPONSIVE

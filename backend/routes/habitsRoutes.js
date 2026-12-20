@@ -92,4 +92,15 @@ router.delete("/:id", authMiddleware, async (req, res) => {
     });
   }
 });
+router.get("/", authMiddleware, async (req, res) => {
+  try {
+    const habits = await Habit.find({
+      user: req.user.userId,
+    });
+
+    res.status(200).json({ habits });
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
 module.exports = router;

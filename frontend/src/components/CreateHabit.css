@@ -1,0 +1,120 @@
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.modal form::before {
+  content: "Create a new habit 🌱";
+  display: block;
+  color: #514638;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.modal form label {
+  color: #65594a;
+  font-size: 14px;
+  font-weight: 600;
+}
+.modal form input[type="text"],
+.modal form select {
+  width: 100%;
+  padding: 14px 25px;
+  border: 1px solid #e5dccf;
+  border-radius: 10px;
+  background: #faf8f2;
+  color: #514638;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.modal form input[type="text"]:focus,
+.modal form select:focus {
+  border-color: #91a887;
+  box-shadow: 0 0 0 3px rgba(145, 168, 135, 0.15);
+}
+
+.modal form input::placeholder {
+  color: #aaa092;
+}
+
+.scheduled-days {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.scheduled-days label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 8px;
+  background: #f7f4ec;
+  border: 1px solid #e8dfd1;
+  border-radius: 10px;
+  color: #65594a;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.scheduled-days label:hover {
+  background: #edf1e8;
+  border-color: #a3b497;
+}
+
+.scheduled-days input[type="checkbox"] {
+  accent-color: #819777;
+  cursor: pointer;
+}
+
+.modal form button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 11px;
+  background: #829777;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.modal form button[type="submit"]:hover {
+  background: #6e8564;
+  transform: translateY(-2px);
+}
+.modal select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 45px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b5545' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+}
+.error-message {
+  color: #d93636;
+  font-size: 13px;
+}
+@media (max-width: 500px) {
+  .scheduled-days {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modal form::before {
+    font-size: 21px;
+  }
+}
+.modal {
+  scrollbar-width: none; /* Firefox */
+}
+
+.modal::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+}

@@ -36,7 +36,6 @@ router.post("/signup", async (req, res) => {
       sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
-    console.log("Cookie header:", res.getHeader("Set-Cookie"));
     return res.status(201).json({
       message: "Account created successfully!",
     });
@@ -124,4 +123,5 @@ router.post("/logout", async (req, res) => {
     });
   }
 });
+
 module.exports = router;

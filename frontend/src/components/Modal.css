@@ -1,0 +1,67 @@
+.full-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(45, 39, 30, 0.35);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  z-index: 1000;
+}
+
+.modal {
+  position: relative;
+  z-index: 1001;
+  width: 100%;
+  max-width: 680px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 32px;
+  background: #fffdf8;
+  border: 1px solid #e9e1d4;
+  border-radius: 22px;
+  box-shadow: 0 20px 60px rgba(65, 53, 38, 0.18);
+  animation: modalAppear 0.25s ease-out;
+}
+
+.modal > button:first-child {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f1ede5;
+  color: #65594a;
+  font-size: 23px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.modal > button:first-child:hover {
+  background: #e5dccd;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 500px) {
+  .modal {
+    padding: 26px 20px;
+    border-radius: 18px;
+  }
+}

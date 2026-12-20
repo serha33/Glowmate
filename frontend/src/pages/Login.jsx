@@ -18,7 +18,6 @@ export default function Login() {
   const { setUser } = useContext(AuthContext);
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       const response = await fetch("http://localhost:5000/api/auth/login", {
         method: "POST",

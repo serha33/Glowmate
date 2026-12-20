@@ -1,12 +1,70 @@
+import CreateHabit from "../components/CreateHabit.jsx";
+import { useState, useEffect } from "react";
 import Dither from "../components/Dither.jsx";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import { FcTodoList } from "react-icons/fc";
 import { MdOutlineDelete } from "react-icons/md";
 import "./Habits.css";
+const categoryIcons = {
+  Fitness: "💪",
+  Learning: "📚",
+  Diet: "🍎",
+  Wellness: "🌸",
+  Career: "🎯",
+  Health: "❤️",
+  Others: "✨",
+};
+
 export default function Habits() {
+  const [showModal, setShowModal] = useState(false);
+  const [habits, setHabits] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const fetchHabits = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/habits", {
+        method: "GET",
+        credentials: "include",
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setHabits(data.habits);
+      } else {
+        setError("Error loading the habits!");
+      }
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchHabits();
+  }, []);
+  const today = new Date();
+  const day = today.getDay();
+  const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ];
+  const todayName = days[day];
+  const todayHabits = habits.filter((habit) => {
+    if (habit.scheduledDays.length === 0) {
+      return new Date(habit.createdAt).toDateString() === today.toDateString();
+    }
+
+    return habit.scheduledDays.includes(todayName);
+  });
   return (
     <div className="habits-page">
+      {showModal && <CreateHabit onClose={() => setShowModal(false)} />}
       <div className="bg-animation">
         <Dither
           waveColor={[0.82, 0.9, 0.8]}
@@ -27,141 +85,64 @@ export default function Habits() {
             <h2>
               Habits <FcTodoList />
             </h2>
-            <button className="add-habits">+ Add New Habit</button>
+            <button className="add-habits" onClick={() => setShowModal(true)}>
+              + Add New Habit
+            </button>
           </div>
           <div className="habit-bars ">
-            <div className="bar card">
-              <div className="habit-left">
-                <div className="icon">🍎</div>
-                <div className="habit-info">
-                  <h2>3L water</h2>
-                  <span className="glow-up-type diet">diet</span>
-                </div>
-              </div>
-              <div className="habit-middle">
-                <p className="light-text">3 days/week</p>
-                <div className="habit-days">
-                  <div className="day">
-                    <p>Mon</p>
-                  </div>
-                  <div className="day">
-                    <p>Tue</p>
-                  </div>
-                  <div className="day">
-                    <p>Wed</p>
-                  </div>
-                  <div className="day">
-                    <p>Fri</p>
-                  </div>
-                  <div className="day">
-                    <p>Sat</p>
-                  </div>
-                  <div className="day">
-                    <p>Sun</p>
-                  </div>
-                </div>
-              </div>
-              <div className="habit-right">
-                <input type="checkbox" className="custom-checkbox" />
-                <button className="edit">Edit</button>
-                <button className="delete">
-                  <MdOutlineDelete />
+            {loading ? (
+              <p>Loading habits...</p>
+            ) : error ? (
+              <p className="error-message">{error}</p>
+            ) : habits.length === 0 ? (
+              <div className="empty-state">
+                <div className="empty-icon">🌱</div>
+                <h2>No habits yet!</h2>
+                <p>
+                  Today is a fresh start. Create your first habit and begin your
+                  glow-up journey.
+                </p>
+                <button onClick={() => setShowModal(true)}>
+                  + Create Your First Habit
                 </button>
               </div>
-            </div>
-            <div className="bar card">
-              <div className="habit-left">
-                <div className="icon">🌸</div>
-                <div className="habit-info">
-                  <h2>Meditation</h2>
-                  <span className="glow-up-type wellness">wellness</span>
-                </div>
-              </div>
-              <div className="habit-middle">
-                <p className="light-text">3 days/week</p>
-                <div className="habit-days">
-                  <div className="day">
-                    <p>Mon</p>
+            ) : (
+              habits.map((habit) => (
+                <div className="bar card" key={habit._id}>
+                  <div className="habit-left">
+                    <div className="icon">
+                      {categoryIcons[habit.type] || "✨"}
+                    </div>
+                    <div className="habit-info">
+                      <h2>{habit.title}</h2>
+                      <span
+                        className={`glow-up-type ${habit.type.toLowerCase()}`}>
+                        {habit.type}
+                      </span>
+                    </div>
                   </div>
-                  <div className="day">
-                    <p>Wed</p>
+                  <div className="habit-middle">
+                    <p className="light-text">
+                      {habit.scheduledDays.length} days/week
+                    </p>
+                    <div className="habit-days">
+                      {todayHabits.map((day) => (
+                        <div className="day" key={day}>
+                          <p>{day}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <div className="day">
-                    <p>Sat</p>
-                  </div>
-                </div>
-              </div>
-              <div className="habit-right">
-                <input type="checkbox" className="custom-checkbox" />
-                <button className="edit">Edit</button>
-                <button className="delete">
-                  <MdOutlineDelete />
-                </button>
-              </div>
-            </div>
-            <div className="bar card">
-              <div className="habit-left">
-                <div className="icon">🎯</div>
-                <div className="habit-info">
-                  <h2>Coding</h2>
-                  <span className="glow-up-type career">career</span>
-                </div>
-              </div>
-              <div className="habit-middle">
-                <p className="light-text">3 days/week</p>
-                <div className="habit-days">
-                  <div className="day">
-                    <p>Mon</p>
-                  </div>
-                  <div className="day">
-                    <p>Wed</p>
-                  </div>
-                  <div className="day">
-                    <p>Sat</p>
+                  <div className="habit-right">
+                    <input type="checkbox" className="custom-checkbox" />
+                    <button className="edit">Edit</button>
+                    <button className="delete">
+                      <MdOutlineDelete />
+                    </button>
                   </div>
                 </div>
-              </div>
-              <div className="habit-right">
-                <input type="checkbox" className="custom-checkbox" />
-                <button className="edit">Edit</button>
-                <button className="delete">
-                  <MdOutlineDelete />
-                </button>
-              </div>
-            </div>
-            <div className="bar card">
-              <div className="habit-left">
-                <div className="icon">💪</div>
-                <div className="habit-info">
-                  <h2>Gym</h2>
-                  <span className="glow-up-type fitness">fitness</span>
-                </div>
-              </div>
-              <div className="habit-middle">
-                <p className="light-text">4 days/week</p>
-                <div className="habit-days">
-                  <div className="day">
-                    <p>Mon</p>
-                  </div>
-                  <div className="day">
-                    <p>Wed</p>
-                  </div>
-                  <div className="day">
-                    <p>Sat</p>
-                  </div>
-                  <div className="day">
-                    <p>Sun</p>
-                  </div>
-                </div>
-              </div>
-              <div className="habit-right">
-                <input type="checkbox" className="custom-checkbox" />
-                <button className="edit">Edit</button>
-                <button className="delete">
-                  <MdOutlineDelete />
-                </button>
-              </div>
-            </div>
+              ))
+            )}
           </div>
         </div>
         <div className="card todays-overview">

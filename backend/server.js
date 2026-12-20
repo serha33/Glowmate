@@ -6,7 +6,7 @@ const PORT = process.env.PORT;
 const authRoutes = require("./routes/authRoutes");
 const cookieParser = require("cookie-parser");
 const authMiddleware = require("./middleware/authMiddleware");
-const habitRoutes = require("./routes/habitRoutes");
+const habitRoutes = require("./routes/habitsRoutes");
 const cors = require("cors");
 const app = express();
 app.use(
