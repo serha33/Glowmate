@@ -27,7 +27,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 360px;
+  grid-template-columns: minmax(0, 1fr) 360px;
   align-items: start;
   gap: 24px;
   margin: 35px auto;
@@ -283,6 +283,7 @@
 .empty-state {
   width: 100%;
   min-height: 340px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -293,54 +294,8 @@
   border: 1px dashed #c9bba8;
   border-radius: 20px;
   gap: 12px;
+  flex-shrink: 0;
 }
-
-.empty-icon {
-  width: 85px;
-  height: 85px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f3eee5;
-  border-radius: 50%;
-  font-size: 42px;
-  margin-bottom: 8px;
-}
-
-.empty-state h2 {
-  font-size: 23px;
-  color: #514536;
-  margin: 0;
-  font-weight: 600;
-}
-
-.empty-state p {
-  max-width: 350px;
-  color: #958675;
-  font-size: 14px;
-  line-height: 1.7;
-  margin: 0 0 10px;
-}
-
-.empty-state button {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 10px;
-  background: #88765e;
-  color: white;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.empty-state button:hover {
-  background: #6f5c45;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(100, 80, 55, 0.15);
-}
-s
-
 /* OVERVIEW PANEL */
 
 .todays-overview {
@@ -355,6 +310,10 @@ s
 /* HEADER */
 
 .overview-header {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  align-self: stretch;
   display: flex;
   flex-direction: row;
   gap: 6px;

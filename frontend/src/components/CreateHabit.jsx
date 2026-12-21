@@ -1,10 +1,12 @@
 import "./CreateHabit.css";
 import { useState } from "react";
 import Modal from "./Modal.jsx";
-export default function CreateHabit({ onClose, onCreated }) {
-  const [title, setTitle] = useState("");
-  const [type, setType] = useState("");
-  const [scheduledDays, setScheduledDays] = useState([]);
+export default function CreateHabit({ onClose, onCreated, habit }) {
+  const [title, setTitle] = useState(habit?.title || "");
+  const [type, setType] = useState(habit?.type || "");
+  const [scheduledDays, setScheduledDays] = useState(
+    habit?.scheduledDays || [],
+  );
   const [errors, setErrors] = useState({});
   const habitData = {
     title,
@@ -29,9 +31,13 @@ export default function CreateHabit({ onClose, onCreated }) {
     }
 
     setErrors({});
+    const url = habit
+      ? `http://localhost:5000/api/habits/${habit._id}`
+      : "http://localhost:5000/api/habits/create";
+    const method = habit ? "PUT" : "POST";
     try {
-      const response = await fetch("http://localhost:5000/api/habits/create", {
-        method: "POST",
+      const response = await fetch(url, {
+        method: method,
         credentials: "include",
         headers: {
           "Content-Type": "application/json",
@@ -198,7 +204,7 @@ export default function CreateHabit({ onClose, onCreated }) {
           </label>
         </div>
         <button type="submit" className="button">
-          Create Habit
+          {habit ? "Save Changes" : "Create Habit"}
         </button>
       </form>
     </Modal>

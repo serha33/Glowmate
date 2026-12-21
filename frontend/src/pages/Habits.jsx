@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import { FcTodoList } from "react-icons/fc";
 import { MdOutlineDelete } from "react-icons/md";
+import DeleteHabit from "../components/DeleteHabit.jsx";
 import "./Habits.css";
 const categoryIcons = {
   Fitness: "💪",
@@ -17,6 +18,8 @@ const categoryIcons = {
 };
 
 export default function Habits() {
+  const [habitToDelete, setHabitToDelete] = useState(null);
+  const [habitToEdit, setHabitToEdit] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [habits, setHabits] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -43,28 +46,50 @@ export default function Habits() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchHabits();
   }, []);
-  const today = new Date();
-  const day = today.getDay();
-  const days = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
-  const todayName = days[day];
-  const todayHabits = habits.filter((habit) => {
-    if (habit.scheduledDays.length === 0) {
-      return new Date(habit.createdAt).toDateString() === today.toDateString();
+  const handleDelete = async (id) => {
+    try {
+      const response = await fetch(`http://localhost:5000/api/habits/${id}`, {
+        method: "DElETE",
+        credentials: "include",
+      });
+      if (response.ok) {
+        await fetchHabits();
+        console.log("Habit deleted successfully!");
+      } else {
+        console.log("Failed to Delete Habit!");
+      }
+    } catch (error) {
+      console.error(error);
     }
-
-    return habit.scheduledDays.includes(todayName);
-  });
+  };
   return (
     <div className="habits-page">
-      {showModal && <CreateHabit onClose={() => setShowModal(false)} />}
+      {showModal && (
+        <CreateHabit
+          onClose={() => setShowModal(false)}
+          onCreated={fetchHabits}
+        />
+      )}
+      {habitToDelete && (
+        <DeleteHabit
+          habit={habitToDelete}
+          onCancel={() => setHabitToDelete(null)}
+          onConfirm={async () => {
+            await handleDelete(habitToDelete._id);
+            setHabitToDelete(null);
+          }}
+        />
+      )}
+      {showModal && (
+        <CreateHabit
+          onClose={() => {
+            setShowModal(false);
+            setHabitToEdit(null);
+          }}
+          onCreated={fetchHabits}
+          habit={habitToEdit}
+        />
+      )}
       <div className="bg-animation">
         <Dither
           waveColor={[0.82, 0.9, 0.8]}
@@ -126,17 +151,32 @@ export default function Habits() {
                       {habit.scheduledDays.length} days/week
                     </p>
                     <div className="habit-days">
-                      {todayHabits.map((day) => (
-                        <div className="day" key={day}>
-                          <p>{day}</p>
+                      {habit.scheduledDays.length > 0 ? (
+                        habit.scheduledDays.map((day) => (
+                          <div className="day" key={day}>
+                            <p>{day.slice(0, 3)}</p>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="day">
+                          <p>Today only</p>
                         </div>
-                      ))}
+                      )}
                     </div>
                   </div>
                   <div className="habit-right">
                     <input type="checkbox" className="custom-checkbox" />
-                    <button className="edit">Edit</button>
-                    <button className="delete">
+                    <button
+                      className="edit"
+                      onClick={() => {
+                        setHabitToEdit(habit);
+                        setShowModal(true);
+                      }}>
+                      Edit
+                    </button>
+                    <button
+                      className="delete"
+                      onClick={() => setHabitToDelete(habit)}>
                       <MdOutlineDelete />
                     </button>
                   </div>

@@ -1,0 +1,107 @@
+/* DELETE HABIT MODAL */
+
+.delete-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  box-sizing: border-box;
+  background: #fffdf9;
+  border-radius: 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ICON */
+
+.delete-modal-icon {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0eb;
+  border-radius: 50%;
+  font-size: 34px;
+  margin-bottom: 5px;
+}
+
+/* TEXT */
+
+.delete-modal h2 {
+  color: #514536;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.delete-modal p {
+  max-width: 320px;
+  color: #958675;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.delete-modal p strong {
+  color: #62513f;
+}
+
+/* BUTTONS */
+
+.delete-modal-actions {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.delete-modal-actions button {
+  flex: 1;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 11px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* CANCEL */
+
+.cancel-delete {
+  background: #f1eee8;
+  color: #685b4b;
+}
+
+.cancel-delete:hover {
+  background: #e8e1d6;
+  transform: translateY(-2px);
+}
+
+/* CONFIRM DELETE */
+
+.confirm-delete {
+  background: #d98b83;
+  color: white;
+}
+
+.confirm-delete:hover {
+  background: #c8756d;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(180, 100, 90, 0.18);
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .delete-modal {
+    padding: 25px 20px;
+  }
+
+  .delete-modal-actions {
+    flex-direction: column;
+  }
+}
