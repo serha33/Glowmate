@@ -22,22 +22,6 @@ router.post("/create", authMiddleware, async (req, res) => {
     });
   }
 });
-router.get("/", authMiddleware, async (req, res) => {
-  try {
-    const habits = await Habit.find({
-      user: req.user.userId,
-    });
-    res.status(200).json({
-      message: "Habit found successfully",
-      habits: habits,
-    });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({
-      message: "Server error",
-    });
-  }
-});
 router.put("/:id", authMiddleware, async (req, res) => {
   try {
     const updatedHabit = await Habit.findOneAndUpdate(
@@ -101,6 +85,41 @@ router.get("/", authMiddleware, async (req, res) => {
     res.status(200).json({ habits });
   } catch (error) {
     res.status(500).json({ message: "Server error" });
+  }
+});
+router.patch("/:id/complete", authMiddleware, async (req, res) => {
+  try {
+    const today = new Date();
+    const habit = await Habit.findOne({
+      _id: req.params.id,
+      user: req.user.userId,
+    });
+    if (!habit) {
+      return res.status(404).json({
+        message: "Habit not found or unauthorized",
+      });
+    }
+    const todayString = today.toISOString().split("T")[0];
+    const isComplete = habit.completedDates.some((date) => {
+      return date.toISOString().split("T")[0] === todayString;
+    });
+    if (isComplete) {
+      habit.completedDates = habit.completedDates.filter((date) => {
+        return date.toISOString().split("T")[0] !== todayString;
+      });
+    } else {
+      habit.completedDates.push(today);
+    }
+    await habit.save();
+    res.status(200).json({
+      message: "Habit completion updated successfully",
+      habit,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "Server error",
+    });
   }
 });
 module.exports = router;

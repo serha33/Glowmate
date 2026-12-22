@@ -296,6 +296,26 @@
   gap: 12px;
   flex-shrink: 0;
 }
+.habit-content {
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.habit-completed .habit-content {
+  filter: blur(1px);
+  opacity: 0.65;
+}
+.bar.card {
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.habit-completed .bar.card {
+  filter: blur(1px);
+  opacity: 0.82;
+}
 /* OVERVIEW PANEL */
 
 .todays-overview {

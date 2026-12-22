@@ -62,6 +62,30 @@ export default function Habits() {
       console.error(error);
     }
   };
+  const toggleHabitCompletion = async (habitId) => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/habits/${habitId}/complete`,
+        {
+          method: "PATCH",
+          credentials: "include",
+        },
+      );
+
+      if (!response.ok) {
+        const body = await response.text();
+        console.error("PATCH failed:", response.status, body);
+        throw new Error(`Habit update failed (${response.status})`);
+      }
+      const data = await response.json();
+      setError("");
+      setHabits((prevHabits) =>
+        prevHabits.map((habit) => (habit._id === habitId ? data.habit : habit)),
+      );
+    } catch (error) {
+      setError(error.message);
+    }
+  };
   return (
     <div className="habits-page">
       {showModal && (
@@ -127,61 +151,74 @@ export default function Habits() {
                   Today is a fresh start. Create your first habit and begin your
                   glow-up journey.
                 </p>
-                <button onClick={() => setShowModal(true)}>
-                  + Create Your First Habit
-                </button>
               </div>
             ) : (
-              habits.map((habit) => (
-                <div className="bar card" key={habit._id}>
-                  <div className="habit-left">
-                    <div className="icon">
-                      {categoryIcons[habit.type] || "✨"}
-                    </div>
-                    <div className="habit-info">
-                      <h2>{habit.title}</h2>
-                      <span
-                        className={`glow-up-type ${habit.type.toLowerCase()}`}>
-                        {habit.type}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="habit-middle">
-                    <p className="light-text">
-                      {habit.scheduledDays.length} days/week
-                    </p>
-                    <div className="habit-days">
-                      {habit.scheduledDays.length > 0 ? (
-                        habit.scheduledDays.map((day) => (
-                          <div className="day" key={day}>
-                            <p>{day.slice(0, 3)}</p>
-                          </div>
-                        ))
-                      ) : (
-                        <div className="day">
-                          <p>Today only</p>
+              habits.map((habit) => {
+                const isCompletedToday = habit.completedDates.some(
+                  (date) =>
+                    new Date(date).toDateString() === new Date().toDateString(),
+                );
+
+                return (
+                  <div
+                    className={`habit-card ${isCompletedToday ? "habit-completed" : ""}`}
+                    key={habit._id}>
+                    <div className="bar card" key={habit._id}>
+                      <div className="habit-left">
+                        <div className="icon">
+                          {categoryIcons[habit.type] || "✨"}
                         </div>
-                      )}
+                        <div className="habit-info">
+                          <h2>{habit.title}</h2>
+                          <span
+                            className={`glow-up-type ${habit.type.toLowerCase()}`}>
+                            {habit.type}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="habit-middle">
+                        <p className="light-text">
+                          {habit.scheduledDays.length} days/week
+                        </p>
+                        <div className="habit-days">
+                          {habit.scheduledDays.length > 0 ? (
+                            habit.scheduledDays.map((day) => (
+                              <div className="day" key={day}>
+                                <p>{day.slice(0, 3)}</p>
+                              </div>
+                            ))
+                          ) : (
+                            <div className="day">
+                              <p>Today only</p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="habit-right">
+                        <input
+                          type="checkbox"
+                          className="custom-checkbox"
+                          onChange={() => toggleHabitCompletion(habit._id)}
+                          checked={isCompletedToday}
+                        />
+                        <button
+                          className="edit"
+                          onClick={() => {
+                            setHabitToEdit(habit);
+                            setShowModal(true);
+                          }}>
+                          Edit
+                        </button>
+                        <button
+                          className="delete"
+                          onClick={() => setHabitToDelete(habit)}>
+                          <MdOutlineDelete />
+                        </button>
+                      </div>
                     </div>
                   </div>
-                  <div className="habit-right">
-                    <input type="checkbox" className="custom-checkbox" />
-                    <button
-                      className="edit"
-                      onClick={() => {
-                        setHabitToEdit(habit);
-                        setShowModal(true);
-                      }}>
-                      Edit
-                    </button>
-                    <button
-                      className="delete"
-                      onClick={() => setHabitToDelete(habit)}>
-                      <MdOutlineDelete />
-                    </button>
-                  </div>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         </div>
