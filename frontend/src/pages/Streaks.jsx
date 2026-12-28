@@ -1,10 +1,143 @@
 import Dither from "../components/Dither";
+import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import StreakCalendar from "../components/StreakCalendar.jsx";
 import { FaFire } from "react-icons/fa6";
 import "./Streaks.css";
 export default function Streaks() {
+  const [habits, setHabits] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const fetchHabits = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/habits", {
+        method: "GET",
+        credentials: "include",
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setHabits(data.habits);
+      } else {
+        setError("Error loading the habits!");
+      }
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchHabits();
+  }, []);
+  const getCompletedDates = () => {
+    const dates = habits.flatMap((habit) =>
+      habit.completedDates.map((date) =>
+        new Date(date).toISOString().slice(0, 10),
+      ),
+    );
+    const uniqueDates = Array.from(new Set(dates));
+    return uniqueDates;
+  };
+  console.log(getCompletedDates());
+  const getCurrentStreak = () => {
+    const completedDates = getCompletedDates();
+    const completedSet = new Set(completedDates);
+    const today = new Date().toISOString().slice(0, 10);
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayString = yesterday.toISOString().slice(0, 10);
+    let currentDate = completedSet.has(today) ? today : yesterdayString;
+    let streak = 0;
+    while (completedSet.has(currentDate)) {
+      streak += 1;
+      const previousDay = new Date(currentDate);
+      previousDay.setUTCDate(previousDay.getUTCDate() - 1);
+      currentDate = previousDay.toISOString().slice(0, 10);
+    }
+
+    return streak;
+  };
+  const getLongestStreak = () => {
+    const completedDates = getCompletedDates().sort();
+    let currentStreak = 1;
+    let longestStreak = 1;
+    for (let i = 1; i < completedDates.length; i++) {
+      const previousDate = new Date(completedDates[i - 1]);
+      previousDate.setUTCDate(previousDate.getUTCDate() + 1);
+
+      if (previousDate.toISOString().slice(0, 10) === completedDates[i]) {
+        currentStreak++;
+      } else {
+        currentStreak = 1;
+      }
+
+      longestStreak = Math.max(longestStreak, currentStreak);
+    }
+
+    return completedDates.length === 0 ? 0 : longestStreak;
+  };
+  const getTotalGlowUps = () => {
+    return habits.reduce(
+      (total, habit) => total + habit.completedDates.length,
+      0,
+    );
+  };
+  const getActiveDays = () => {
+    return getCompletedDates().length;
+  };
+  const getWeeklyProgress = (habit) => {
+    const today = new Date();
+    const day = today.getUTCDay();
+
+    const daysSinceMonday = day === 0 ? 6 : day - 1;
+
+    const weekStart = new Date(
+      Date.UTC(
+        today.getUTCFullYear(),
+        today.getUTCMonth(),
+        today.getUTCDate() - daysSinceMonday,
+      ),
+    );
+
+    const completedThisWeek = habit.completedDates.filter(
+      (date) => new Date(date) >= weekStart,
+    ).length;
+
+    return {
+      completed: completedThisWeek,
+      target: habit.scheduledDays.length,
+    };
+  };
+  const getHabitStreak = (habit) => {
+    const completedDates = habit.completedDates.map((date) =>
+      new Date(date).toISOString().slice(0, 10),
+    );
+
+    const completedSet = new Set(completedDates);
+
+    const today = new Date().toISOString().slice(0, 10);
+    const yesterday = new Date(today);
+    yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+
+    let currentDate = completedSet.has(today)
+      ? today
+      : yesterday.toISOString().slice(0, 10);
+
+    let streak = 0;
+
+    while (completedSet.has(currentDate)) {
+      streak++;
+
+      const previousDay = new Date(currentDate);
+      previousDay.setUTCDate(previousDay.getUTCDate() - 1);
+
+      currentDate = previousDay.toISOString().slice(0, 10);
+    }
+
+    return streak;
+  };
   return (
     <div className="streaks-page">
       <svg width="0" height="0" style={{ position: "absolute" }}>
@@ -18,8 +151,7 @@ export default function Streaks() {
             x1="0%"
             y1="100%"
             x2="0%"
-            y2="0%"
-          ></linearGradient>
+            y2="0%"></linearGradient>
         </defs>
       </svg>
       <div className="bg-animation">
@@ -42,7 +174,7 @@ export default function Streaks() {
             <div className="current-header">
               <h2>Current Streak</h2>
               <span className="number">
-                3 Days{" "}
+                {getCurrentStreak()} {getCurrentStreak() === 1 ? "Day" : "Days"}
                 <FaFire className="fire-emoji" fill="url(#fire-gradient)" />
               </span>
             </div>
@@ -61,96 +193,77 @@ export default function Streaks() {
               <div className="icon">🏆</div>
               <div className="details">
                 <span>Longest Streak</span>
-                <h2>3 Days</h2>
+                <h2>
+                  {getLongestStreak()}{" "}
+                  {getLongestStreak() === 1 ? "Day" : "Days"}
+                </h2>
               </div>
             </div>
             <div className="card row total-glowups">
               <div className="icon">🌸</div>
               <div className="details">
                 <span>Total Glow-ups</span>
-                <h2>6</h2>
+                <h2>{getTotalGlowUps()}</h2>
               </div>
             </div>
             <div className="card row active-days">
               <div className="icon">📅</div>
               <div className="details">
                 <span>Active Days</span>
-                <h2>8 Days</h2>
+                <h2>
+                  {getActiveDays()} {getActiveDays() === 1 ? "Day" : "Days"}
+                </h2>
               </div>
             </div>
           </div>
-          <StreakCalendar />
+          {loading ? (
+            <p>Loading your streaks...</p>
+          ) : error ? (
+            <p>{error}</p>
+          ) : (
+            <StreakCalendar completedDates={getCompletedDates()} />
+          )}
         </div>
         <div className="card active-habits">
           <h2>Active habits</h2>
-          <div className="habits-streaks 1">
-            <div className="details">
-              <div className="heading">
-                <h2>Gym</h2>
-                <span>
-                  2<FaFire className="fire-emoji" fill="url(#fire-gradient)" />
-                </span>
-              </div>
-            </div>
-            <div className="weekly-info">
-              <p>Weekly Progress</p>
-              <span>2/7</span>
-            </div>
-            <div className="progress-bar">
-              <div className="progress-fill"></div>
-            </div>
-          </div>
-          <div className="habits-streaks 2">
-            <div className="details">
-              <div className="heading">
-                <h2>Meditation</h2>
-                <span>
-                  2<FaFire className="fire-emoji" fill="url(#fire-gradient)" />
-                </span>
-              </div>
-            </div>
-            <div className="weekly-info">
-              <p>Weekly Progress</p>
-              <span>2/7</span>
-            </div>
-            <div className="progress-bar">
-              <div className="progress-fill"></div>
-            </div>
-          </div>
-          <div className="habits-streaks 3">
-            <div className="details">
-              <div className="heading">
-                <h2>Coding</h2>
-                <span>
-                  0<FaFire className="fire-emoji" fill="url(#fire-gradient)" />
-                </span>
-              </div>
-            </div>
-            <div className="weekly-info">
-              <p>Weekly Progress</p>
-              <span>1/7</span>
-            </div>
-            <div className="progress-bar">
-              <div className="progress-fill"></div>
-            </div>
-          </div>
-          <div className="habits-streaks 4">
-            <div className="details">
-              <div className="heading">
-                <h2>Runing</h2>
-                <span>
-                  1<FaFire className="fire-emoji" fill="url(#fire-gradient)" />
-                </span>
-              </div>
-            </div>
-            <div className="weekly-info">
-              <p>Weekly Progress</p>
-              <span>2/7</span>
-            </div>
-            <div className="progress-bar">
-              <div className="progress-fill"></div>
-            </div>
-          </div>
+          {[...habits]
+            .sort((a, b) => getHabitStreak(b) - getHabitStreak(a))
+            .slice(0, 4)
+            .map((habit) => {
+              const progress = getWeeklyProgress(habit);
+
+              return (
+                <div className="habits-streaks" key={habit._id}>
+                  <div className="details">
+                    <div className="heading">
+                      <h2>{habit.title}</h2>
+                      <span>
+                        {getHabitStreak(habit)}
+                        <FaFire
+                          className="fire-emoji"
+                          fill="url(#fire-gradient)"
+                        />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="weekly-info">
+                    <p>Weekly Progress</p>
+                    <span>
+                      {progress.completed}/{progress.target}
+                    </span>
+                  </div>
+
+                  <div className="progress-bar">
+                    <div
+                      className="progress-fill"
+                      style={{
+                        width: `${progress.target ? (progress.completed / progress.target) * 100 : 0}%`,
+                      }}></div>
+                  </div>
+                </div>
+              );
+            })}
         </div>
       </div>
 

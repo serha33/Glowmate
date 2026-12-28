@@ -3,9 +3,7 @@ import "./StreakCalendar.css";
 
 const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-const completedDates = ["2026-10-24", "2026-10-25", "2026-10-26"];
-
-function StreakCalendar() {
+function StreakCalendar({ completedDates }) {
   const [displayedMonth, setDisplayedMonth] = useState(() => {
     const today = new Date();
     return new Date(today.getFullYear(), today.getMonth(), 1);
@@ -46,8 +44,7 @@ function StreakCalendar() {
         <button
           className="calendar-nav"
           onClick={() => changeMonth(-1)}
-          aria-label="Previous month"
-        >
+          aria-label="Previous month">
           &#8249;
         </button>
 
@@ -56,8 +53,7 @@ function StreakCalendar() {
         <button
           className="calendar-nav"
           onClick={() => changeMonth(1)}
-          aria-label="Next month"
-        >
+          aria-label="Next month">
           &#8250;
         </button>
 
@@ -81,7 +77,6 @@ function StreakCalendar() {
         {Array.from({ length: daysInMonth }, (_, index) => {
           const day = index + 1;
           const dateString = formatDate(day);
-
           const isCompleted = completedDates.includes(dateString);
 
           const isToday =
@@ -106,8 +101,7 @@ function StreakCalendar() {
             <div className="calendar-date-cell" key={dateString}>
               <span
                 className={classNames}
-                title={isCompleted ? "You completed a habit on this day" : ""}
-              >
+                title={isCompleted ? "You completed a habit on this day" : ""}>
                 {day}
               </span>
             </div>

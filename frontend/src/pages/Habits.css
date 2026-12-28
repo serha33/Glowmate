@@ -159,7 +159,7 @@
 }
 
 .career {
-  background-color: #f1c7f0;
+  background-color: #c9c7f1;
 }
 .coding {
   background-color: #c7cdf1;
@@ -170,6 +170,15 @@
 }
 .diet {
   background-color: #c7f1c9;
+}
+.learning {
+  background-color: #e4f1c7;
+}
+.others {
+  background-color: #c7f1ed;
+}
+.health {
+  background-color: #f1c7c7;
 }
 /* Habit schedule */
 
