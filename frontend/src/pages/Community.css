@@ -1,4 +1,3 @@
-
 .community-page {
   position: relative;
   min-height: 100vh;
@@ -20,15 +19,14 @@
 .community-layout {
   position: relative;
   z-index: 1;
-   display: grid;
-  grid-template-columns: 1fr 360px; 
-  align-items: start; 
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  align-items: start;
   gap: 24px;
   margin: 35px auto;
   width: 100%;
   max-width: 1500px;
   padding: 42px;
-  gap: 32px;
 }
 .community-content {
   display: flex;
@@ -36,126 +34,125 @@
   gap: 28px;
 }
 .feed {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 12px;
-    width: 100%;
-    border: solid 2px 	#EBD9CB;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  border: solid 2px #ebd9cb;
 }
 
 .post-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    width:100%;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  gap: 8px;
 }
 .post-header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    vertical-align: middle;
-    width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  vertical-align: middle;
+  width: 100%;
 }
 .post-texts {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
 }
 .post-qoutes {
-    font-size: 1.3rem;
-    background-color: white;
-    border: solid 1px 	#806650;
-    border-radius: 10px;
-    padding: 12px;
-    margin: 12px 0;
+  font-size: 1.3rem;
+  background-color: white;
+  border: solid 1px #e9e5e3;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
 }
 .post-reacts {
-    display:flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
-.likes, .comments  {
-    display:flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 1.1rem;
-   
+.likes,
+.comments {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 1.1rem;
 }
 .post-reacts .icon {
-    padding-top: 6px;
-    font-size: 1.4rem;
+  padding-top: 6px;
+  font-size: 1.4rem;
 }
 .top-comment {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   gap: 64px;
-    background-color: white;
-    border: solid 1px 	#806650;
-    border-radius: 10px;
-    padding: 6px 12px;
+  background-color: white;
+  border: solid 1px #806650;
+  border-radius: 10px;
+  padding: 6px 12px;
 }
 .top-comment p {
-      font-size: 1.1rem;
+  font-size: 1.1rem;
 }
 .top-comment span {
-      font-size: 0.95rem;
+  font-size: 0.95rem;
 }
 .all-comments {
-  color: 	#806650;
+  color: #806650;
   cursor: pointer;
   padding-left: 3px;
 }
 .all-comments:hover {
-  transform: translateY(-1.5px);  
+  transform: translateY(-1.5px);
 }
 
-.my-post span{
+.my-post span {
   padding: 16px;
-  background-color: 	#EBD9CB;
-  border: solid 1px 	#806650;
+  background-color: #ebd9cb;
+  border: solid 1px #806650;
   border-radius: 10px;
   width: 80%;
   align-self: flex-start;
-
 }
 .my-post {
   display: flex;
   flex-direction: row;
   gap: 24px;
   justify-content: space-between;
-  position:sticky;
+  position: sticky;
   bottom: 0;
   z-index: 1000;
 }
-.btn{
+.btn {
   display: flex;
   flex-direction: row;
-  gap:12px;
+  gap: 12px;
   padding: 12px 16px;
   border: none;
   border-radius: 10px;
-  background: 	#806650;
+  background: #806650;
   color: #ffffff;
   font-family: inherit;
   font-size: 1rem;
   text-decoration: none;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
-
 
 .community-sidebar {
   display: flex;
@@ -164,7 +161,7 @@
   gap: 20px;
   background: linear-gradient(160deg, #fff6fa, #fff2f5);
   height: fit-content;
-  position:sticky;
+  position: sticky;
   top: 0;
   left: 0;
   z-index: 1000;
@@ -186,7 +183,7 @@
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
-  color: 	#806650;
+  color: #806650;
   padding: 12px 20px;
   border-radius: 10px;
   cursor: pointer;
@@ -194,7 +191,7 @@
   text-decoration: none;
 }
 .btn1:hover {
-  background-color: #DCCBB5;
+  background-color: #dccbb5;
 }
 
 .sidebar-heading h3 {
@@ -224,8 +221,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: 	#ffe8d6;
-  border: solid 1px #DCCBB5;
+  background: #ffe8d6;
+  border: solid 1px #dccbb5;
   position: relative;
 }
 

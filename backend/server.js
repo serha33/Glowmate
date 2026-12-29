@@ -19,7 +19,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 app.use("/api/habits", habitRoutes);
-
+app.use("/api/posts", postRoutes);
 /*get resuests*/
 app.get("/", (req, res) => {
   res.send("Welcome to glowmate");
