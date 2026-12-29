@@ -118,7 +118,7 @@
   transform: translateY(-1.5px);
 }
 
-.my-post span {
+.my-post textarea {
   padding: 16px;
   background-color: #ebd9cb;
   border: solid 1px #806650;
